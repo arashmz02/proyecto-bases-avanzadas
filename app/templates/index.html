@@ -209,6 +209,85 @@ Inicio - Sistema de Promociones
     </div>
 </div>
 
+<!-- Gestión de cupones de Osvaldo -->
+<hr class="my-5">
+
+<div class="mb-4">
+    <h2 class="fw-bold">Obtención de cupones</h2>
+    <p class="text-secondary">
+        Identifica al cliente y selecciona una promoción activa
+        para obtener un cupón.
+    </p>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4 class="card-title mb-3">Obtener cupón</h4>
+
+        {% if promociones_activas %}
+
+        <form action="{{ url_for('obtener_cupon_route') }}"
+              method="POST">
+
+            <div class="mb-3">
+                <label for="cliente_nombre" class="form-label">
+                    Nombre del cliente
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="cliente_nombre"
+                       name="cliente_nombre"
+                       placeholder="Ingrese el nombre del cliente"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="promocion_id_cupon" class="form-label">
+                    Seleccionar promoción activa
+                </label>
+
+                <select class="form-select"
+                        id="promocion_id_cupon"
+                        name="promocion_id"
+                        required>
+
+                    <option value="">
+                        Selecciona una promoción
+                    </option>
+
+                    {% for promocion in promociones_activas %}
+                    <option value="{{ promocion.promocion_id }}">
+                        {{ promocion.promocion_id }}
+                        -
+                        {{ promocion.promocion_nombre }}
+                        ({{ promocion.departamento }})
+                        -
+                        {{ promocion.cupones_disponibles }}
+                        cupones disponibles
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Obtener cupón
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-warning mb-0">
+            Actualmente no hay promociones activas.
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+
 <!-- Resultados de Arash -->
 {% if mostrar_resultados %}
 

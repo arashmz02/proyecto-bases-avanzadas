@@ -7,10 +7,16 @@ from app.services.promociones_activas_service import (
     activar_promocion as activar_promocion_servicio,
     obtener_promociones_activas
 )
+from app.services.cupones_service import (
+    obtener_cupon,
+    crear_indice_unico_cupones
+)
 
 
 def create_app():
     app = Flask(__name__)
+
+    crear_indice_unico_cupones()
 
     def renderizar_inicio(
         mensaje=None,
@@ -121,6 +127,48 @@ def create_app():
         except Exception as error:
             return renderizar_inicio(
                 f"No se pudo activar la promoción: {error}",
+                "danger"
+            )
+
+    @app.route("/obtener-cupon", methods=["POST"])
+    def obtener_cupon_route():
+        cliente_nombre = request.form.get(
+            "cliente_nombre",
+            ""
+        ).strip()
+
+        promocion_id = request.form.get(
+            "promocion_id",
+            ""
+        ).strip()
+
+        try:
+            cupon = obtener_cupon(
+                cliente_nombre,
+                promocion_id
+            )
+
+            mensaje = (
+                f"Cupón obtenido correctamente. "
+                f"Código: {cupon['_id']}. "
+                f"Cliente: {cupon['cliente_nombre']}. "
+                f"Promoción: {cupon['promocion_nombre']}."
+            )
+
+            return renderizar_inicio(
+                mensaje,
+                "success"
+            )
+
+        except ValueError as error:
+            return renderizar_inicio(
+                str(error),
+                "danger"
+            )
+
+        except Exception as error:
+            return renderizar_inicio(
+                f"No se pudo obtener el cupón: {error}",
                 "danger"
             )
 
